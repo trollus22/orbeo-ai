@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Orbeo AI</title>
+<meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+<!-- iOS PWA (Add to Home Screen) -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Orbeo AI" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<link rel="manifest" href="manifest.json" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <img class="brand-avatar" src="assets/avatar.svg" alt="" />
+          <span class="brand-name">Orbeo AI</span>
+        </div>
+        <button id="closeSidebar" class="icon-btn" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button id="newChat" class="new-chat">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Nueva conversación
+      </button>
+      <div class="sidebar-section-label">Recientes</div>
+      <nav id="chatList" class="chat-list"></nav>
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="user-avatar">D</div>
+          <div class="user-meta">
+            <div class="user-name">Demo User</div>
+            <div class="user-sub">Plan gratuito</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button id="openSidebar" class="icon-btn round-btn" aria-label="Menú">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="header-center">
+          <div class="agent-pill">
+            <img class="agent-avatar" src="assets/avatar.svg" alt="" />
+            <div class="agent-pill-text">
+              <span class="agent-name">Orbeo AI</span>
+              <span id="agentStatus" class="agent-status" hidden></span>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn round-btn" aria-label="Nuevo" id="topNewChat">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <section id="feed" class="feed">
+        <!-- Empty state -->
+        <div id="emptyState" class="empty-state">
+          <img class="empty-avatar" src="assets/avatar.svg" alt="" />
+          <h1 class="empty-title">Hola, soy Orbeo AI</h1>
+          <p class="empty-sub">Tu agente personal. Pregúntame lo que quieras.</p>
+          <div class="suggestions">
+            <button class="suggestion">¿Con qué puedes ayudarme?</button>
+            <button class="suggestion">Planifica mi día</button>
+            <button class="suggestion">Cuéntame algo interesante</button>
+            <button class="suggestion">Ayúdame a escribir un email</button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form id="composer" class="composer">
+          <button type="button" class="composer-btn" aria-label="Añadir">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+          <textarea id="input" class="composer-input" rows="1" placeholder="Mensaje" autocomplete="off"></textarea>
+          <button type="button" class="composer-btn mic" aria-label="Voz">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 11a6 6 0 0 0 12 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          </button>
+          <button type="submit" id="sendBtn" class="send-btn" aria-label="Enviar" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20V5M6 11l6-6 6 6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+        </form>
+        <div class="composer-hint">Orbeo AI puede cometer errores. Las respuestas son ficticias (modo demo).</div>
+      </footer>
+    </main>
+  </div>
+  <script src="mock.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Register service worker for offline PWA (ignored inside Capacitor native).
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

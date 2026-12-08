@@ -1,0 +1,19 @@
+{
+  "name": "orbeo-ai",
+  "version": "1.0.0",
+  "description": "Orbeo AI (demo, modo ficticio) — PWA + Capacitor",
+  "private": true,
+  "scripts": {
+    "serve": "npx --yes serve www -l 8777",
+    "cap:add": "cap add ios",
+    "cap:sync": "cap sync ios",
+    "cap:open": "cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.orbeo.ai.demo",
+  "appName": "Orbeo AI",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "app"
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#0b0b0c"
+  }
+}
